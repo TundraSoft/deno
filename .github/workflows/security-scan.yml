@@ -38,10 +38,12 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Build Docker image
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           # Get latest Alpine and Deno versions for security scanning
           ALPINE_VERSION=$(curl -s https://cz.alpinelinux.org/alpine/latest-stable/releases/x86_64/latest-releases.yaml | awk '/version:/ {print $2; exit}')
-          DENO_VERSION=$(curl -s https://api.github.com/repos/denoland/deno/releases/latest | jq -r '.tag_name' | sed 's/v//')
+          DENO_VERSION=$(gh api repos/denoland/deno/releases/latest --jq '.tag_name' | sed 's/v//')
           echo "Building with Alpine: $ALPINE_VERSION, Deno: $DENO_VERSION"
           docker build \
             --build-arg ALPINE_VERSION=$ALPINE_VERSION \
@@ -183,10 +185,12 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Build Docker image
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           # Get latest Alpine and Deno versions for security scanning
           ALPINE_VERSION=$(curl -s https://cz.alpinelinux.org/alpine/latest-stable/releases/x86_64/latest-releases.yaml | awk '/version:/ {print $2; exit}')
-          DENO_VERSION=$(curl -s https://api.github.com/repos/denoland/deno/releases/latest | jq -r '.tag_name' | sed 's/v//')
+          DENO_VERSION=$(gh api repos/denoland/deno/releases/latest --jq '.tag_name' | sed 's/v//')
           echo "Building with Alpine: $ALPINE_VERSION, Deno: $DENO_VERSION"
           docker build \
             --build-arg ALPINE_VERSION=$ALPINE_VERSION \
