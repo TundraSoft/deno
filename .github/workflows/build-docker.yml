@@ -65,8 +65,8 @@ jobs:
       - 
         name: Get Deno Versions
         id: deno-versions
-        # bash fails the step when the request does. The token is there because
-        # GitHub soon refuses requests without one from its own runners.
+        # `shell: bash` fails the step when the request does. Without a token
+        # GitHub allows few requests per address, and runners share addresses.
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
