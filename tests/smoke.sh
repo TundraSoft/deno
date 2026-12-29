@@ -48,6 +48,23 @@ else
   pass "deno binary runs"
 fi
 
+# The glibc and OpenSSL of Debian must not reach the tools of Alpine.
+docker run --rm --entrypoint="" "$IMG" apk --version | grep -q '^apk-tools' \
+  || fail "apk does not run"
+pass "apk runs"
+
+# An empty DENO_LOG in the image would hide every uncaught error.
+out="$(docker run --rm --entrypoint="" "$IMG" deno eval 'throw new Error("SMOKE_THROWN")' 2>&1 || true)"
+printf '%s\n' "$out" | grep -qF 'SMOKE_THROWN' \
+  || fail "an uncaught error is not printed"
+pass "an uncaught error is printed"
+
+# A native library built for a recent glibc.
+docker run --rm --entrypoint="" "$IMG" deno eval \
+  'import { Database } from "jsr:@db/sqlite@0.13"; new Database(":memory:").close(); console.log("SMOKE_SQLITE_OK")' \
+  | grep -qF 'SMOKE_SQLITE_OK' || fail "the SQLite library does not load"
+pass "the SQLite library loads"
+
 # 2. Default service boots the welcome app and stays up
 boot_expect 'Welcome to Deno' 20 >/dev/null \
   || fail "default container did not print the welcome banner"
