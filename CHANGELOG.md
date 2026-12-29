@@ -11,7 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Fixed
 - fix: SQLite loads, and uncaught errors are printed (#61) ([#0](https://github.com/TundraSoft/deno/pull/0)) by @abhai2k
 
----
+### Changed
+- chore(deps): bump docker/login-action from 4.6.0 to 4.8.0 (#56) ([#0](https://github.com/TundraSoft/deno/pull/0)) by @dependabot[bot]
 
 ## [2026-10-01]
 
