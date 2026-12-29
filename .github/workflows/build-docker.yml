@@ -65,8 +65,13 @@ jobs:
       - 
         name: Get Deno Versions
         id: deno-versions
+        # bash fails the step when the request does. The token is there because
+        # GitHub soon refuses requests without one from its own runners.
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          DENO_VERSIONS=$(curl -s https://api.github.com/repos/denoland/deno/releases | jq -r '.[].tag_name' | sed 's/v//' | sort -V | tail -n 5 | tac | jq -Rcn '[inputs]')
+          DENO_VERSIONS=$(gh api repos/denoland/deno/releases --jq '.[].tag_name' | sed 's/v//' | sort -V | tail -n 5 | tac | jq -Rcn '[inputs]')
           LATEST_VERSION=$(echo $DENO_VERSIONS | tr ' ' '\n' | jq -r '.[0]')
           echo "deno-versions=${DENO_VERSIONS}" >> "$GITHUB_OUTPUT"
           echo "latest-deno-version=${LATEST_VERSION}" >> "$GITHUB_OUTPUT"
@@ -220,7 +225,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.9'
+          python-version: '3.13'
       
       - name: Install dependencies
         run: |

@@ -1,7 +1,7 @@
 ARG ALPINE_VERSION=latest\
     DENO_VERSION
 
-FROM gcr.io/distroless/cc-debian12:latest AS cc
+FROM gcr.io/distroless/cc-debian13:latest AS cc
 
 FROM tundrasoft/alpine:${ALPINE_VERSION} AS sym
 
@@ -42,7 +42,6 @@ ENV DENO_DIR=/deno-dir\
     ALLOW_WRITE=\
     UNSTABLE=\
     DENO_NO_LOCK=\
-    DENO_LOG=\
     DEBUG=\
     WATCH=\
     S6_CMD_WAIT_FOR_SERVICES_MAXTIME=0\
@@ -55,7 +54,23 @@ ENV DENO_DIR=/deno-dir\
 # S6_CMD_WAIT_FOR_SERVICES_MAXTIME=0: Infinite startup wait time - prevents premature service timeout.
 # S6_KILL_FINISH_MAXTIME=5000: Grace period (milliseconds) for graceful shutdown before hard kill.
 
-COPY --from=cc --chown=root:root --chmod=755 /lib/*-linux-gnu/* /usr/local/lib/
+# Only these: the folder also has OpenSSL and zlib for glibc, which would hide
+# the musl ones that apk and wget use, through LD_LIBRARY_PATH.
+COPY --from=cc --chown=root:root --chmod=755 \
+  /lib/*-linux-gnu/ld-linux-* \
+  /lib/*-linux-gnu/libanl.so.1 \
+  /lib/*-linux-gnu/libc.so.6 \
+  /lib/*-linux-gnu/libdl.so.2 \
+  /lib/*-linux-gnu/libgcc_s.so.1 \
+  /lib/*-linux-gnu/libm.so.6 \
+  /lib/*-linux-gnu/libmvec.so.1 \
+  /lib/*-linux-gnu/libnsl.so.1 \
+  /lib/*-linux-gnu/libnss_*.so.2 \
+  /lib/*-linux-gnu/libpthread.so.0 \
+  /lib/*-linux-gnu/libresolv.so.2 \
+  /lib/*-linux-gnu/librt.so.1 \
+  /lib/*-linux-gnu/libutil.so.1 \
+  /usr/local/lib/
 COPY --from=sym --chown=root:root --chmod=755 /tmp/lib /lib
 COPY --from=sym --chown=root:root --chmod=755 /tmp/lib /lib64
 
