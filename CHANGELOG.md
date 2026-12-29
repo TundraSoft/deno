@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2026-12-29]
+
+### Fixed
+- fix: SQLite loads, and uncaught errors are printed (#61) ([#0](https://github.com/TundraSoft/deno/pull/0)) by @abhai2k
+
+---
+
 ## [2026-10-01]
 
 ### Changed
