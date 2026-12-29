@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 - chore(deps): bump docker/login-action from 4.6.0 to 4.8.0 (#56) ([#0](https://github.com/TundraSoft/deno/pull/0)) by @dependabot[bot]
+- chore(deps): bump github/codeql-action from 4.38.2 to 4.39.7 (#60) ([#0](https://github.com/TundraSoft/deno/pull/0)) by @dependabot[bot]
 
 ## [2026-10-01]
 
